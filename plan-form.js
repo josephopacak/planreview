@@ -2,7 +2,7 @@
    SETUP: paste the Tally form ID between the quotes below. It is the last part of
    the form's link: for https://tally.so/r/abc123 the ID is abc123.
    While it is empty, both pages ask people to email their plan instead. */
-var TALLY_FORM_ID = '';
+var TALLY_FORM_ID = 'X5GkZd';
 
 (function () {
   var STRIPE = {
