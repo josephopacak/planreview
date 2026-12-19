@@ -207,8 +207,8 @@ src="https://www.facebook.com/tr?id=1820922209193197&ev=PageView&noscript=1"
     <img class="sample" src="/checklist/review-sample.jpg" width="881" height="900" loading="lazy" alt="A real floor plan marked up in red with review notes">
     <div class="sample-cap">A real plan after review</div>
     <div class="facts">15-minute video · Back in 3 business days · Australia-wide</div>
-    <a class="main" href="https://buy.stripe.com/00w3cvde0g5O7r93c69bO03" id="offerlink">Get my plan reviewed — $440</a>
-    <a class="priority" href="https://buy.stripe.com/3cIeVd4HuaLu26P5ke9bO02" id="prioritylink">Need it faster? 1-day Priority — $660</a>
+    <a class="main" href="/start?from=checklist" id="offerlink">Get my plan reviewed — $440</a>
+    <a class="priority" href="/start?plan=priority&amp;from=checklist" id="prioritylink">Need it faster? 1-day Priority — $660</a>
   </div>
 
   <div class="inside">
@@ -247,15 +247,16 @@ src="https://www.facebook.com/tr?id=1820922209193197&ev=PageView&noscript=1"
       input.focus(); return;
     }
     btn.textContent = 'Sending…'; btn.disabled = true;
+    try{ sessionStorage.setItem('pr_email', email); }catch(e){}
     try{ gtag('event','generate_lead',{event_category:'checklist',event_label:'ad_landing'}); }catch(e){}
     fetch('https://app.kit.com/forms/9504910/subscriptions',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({ email_address: email, api_key: '45659436bf' })
     }).then(function(){
-      window.location.href = 'https://planreview.com.au/thanks.html';
+      window.location.href = '/thanks.html';
     }).catch(function(){
-      window.location.href = 'https://planreview.com.au/thanks.html';
+      window.location.href = '/thanks.html';
     });
   }
   document.getElementById('btn').addEventListener('click', submitChecklist);
@@ -268,10 +269,10 @@ src="https://www.facebook.com/tr?id=1820922209193197&ev=PageView&noscript=1"
     setTimeout(function(){ document.getElementById('email').focus(); }, 400);
   });
   document.getElementById('prioritylink').addEventListener('click', function(){
-    try{ gtag('event','begin_checkout',{event_category:'review_priority',event_label:'checklist_page'}); }catch(e){}
+    try{ gtag('event','start_review',{event_category:'review_priority',event_label:'checklist_page'}); }catch(e){}
   });
   document.getElementById('offerlink').addEventListener('click', function(){
-    try{ gtag('event','begin_checkout',{event_category:'review',event_label:'checklist_page'}); }catch(e){}
+    try{ gtag('event','start_review',{event_category:'review',event_label:'checklist_page'}); }catch(e){}
   });
 </script>
 </body>

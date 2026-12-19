@@ -1106,10 +1106,10 @@ src="https://www.facebook.com/tr?id=1820922209193197&ev=PageView&noscript=1"
     <span class="hero-price-detail">per review<br>AUD, GST included</span>
   </div>
   <div class="hero-actions">
-    <a href="https://buy.stripe.com/00w3cvde0g5O7r93c69bO03" class="btn-accent">Submit Your Plan</a>
+    <a href="/start?from=home_hero" class="btn-accent">Submit Your Plan</a>
     <a href="#how" class="btn-outline">See How It Works</a>
   </div>
-  <a href="https://buy.stripe.com/3cIeVd4HuaLu26P5ke9bO02" class="hero-priority-link">Need it faster? Priority review — $660</a>
+  <a href="/start?plan=priority&amp;from=home_hero" class="hero-priority-link">Need it faster? Priority review — $660</a>
   <a href="/companion" class="hero-priority-link" style="margin-top:0.5rem">Still in design? See the 12-week Companion &rarr;</a>
 </section>
 
@@ -1270,7 +1270,7 @@ src="https://www.facebook.com/tr?id=1820922209193197&ev=PageView&noscript=1"
         <li>Delivered within 3 business days</li>
         <li>Covers one residential floor plan</li>
       </ul>
-      <a href="https://buy.stripe.com/00w3cvde0g5O7r93c69bO03" class="price-cta">Submit Your Plan</a>
+      <a href="/start?from=home_pricing" class="price-cta">Submit Your Plan</a>
     </div>
 
     <!-- Priority -->
@@ -1286,7 +1286,7 @@ src="https://www.facebook.com/tr?id=1820922209193197&ev=PageView&noscript=1"
         <li>Front of queue — always next in line</li>
         <li>Same depth, faster delivery</li>
       </ul>
-      <a href="https://buy.stripe.com/3cIeVd4HuaLu26P5ke9bO02" class="price-cta">Submit Your Plan</a>
+      <a href="/start?plan=priority&amp;from=home_pricing" class="price-cta">Submit Your Plan</a>
     </div>
 
   </div>
@@ -1409,14 +1409,15 @@ src="https://www.facebook.com/tr?id=1820922209193197&ev=PageView&noscript=1"
           var btn = this;
           btn.textContent = 'SENDING...';
           btn.disabled = true;
+          try{ sessionStorage.setItem('pr_email', email.trim()); }catch(e){}
           fetch('https://app.kit.com/forms/9504910/subscriptions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email_address: email, api_key: '45659436bf' })
           }).then(function() {
-            window.location.href = 'https://planreview.com.au/thanks.html';
+            window.location.href = '/thanks.html';
           }).catch(function() {
-            window.location.href = 'https://planreview.com.au/thanks.html';
+            window.location.href = '/thanks.html';
           });
         });
         document.getElementById('checklist-email').addEventListener('keypress', function(e) {
