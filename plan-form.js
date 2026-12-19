@@ -64,11 +64,12 @@ var TALLY_FORM_ID = 'X5GkZd';
     meta('trackCustom', 'PlanSubmitted', { offer: offer });
     formSlot.hidden = true;
     doneSlot.hidden = false;
+    card.classList.add('sent-ok'); // turns the box green
     var first = document.getElementById('pay-first');
     if (first) first.hidden = true;
     card.scrollIntoView({ block: 'center' });
     doneSlot.focus({ preventScroll: true });
-    if (paid) pay();
+    if (paid) setTimeout(pay, 1200); // long enough to see the green tick
   }
 
   function showEmailFallback() {
