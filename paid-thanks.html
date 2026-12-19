@@ -2,13 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+  // Track on the live domain only, so previews don't record fake sales
+  window.PR_LIVE = /(^|\.)planreview\.com\.au$/.test(location.hostname);
+  if(!window.PR_LIVE) window.fbq = function(){};
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YW4X95ZGZD"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-YW4X95ZGZD');
+  if(window.PR_LIVE) gtag('config', 'G-YW4X95ZGZD');
 </script>
 <!-- Meta Pixel Code -->
 <script>
