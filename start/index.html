@@ -83,6 +83,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
   .review p{margin:6px 0 8px;font-size:16px}
   .review .who{font-size:14px;color:var(--muted)}
   .reviews .small{margin-top:4px}
+  .away{background:#fdf3dc;border:1px solid #ecd9a8;border-radius:12px;padding:12px 16px;font-size:15px;text-align:center;margin:18px 0 0}
   [data-slot=done]:focus{outline:none}
   [hidden]{display:none!important}
   footer{text-align:center;padding:26px 0 34px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px}
@@ -100,6 +101,8 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     <label><input type="radio" name="tier" value="standard" checked><span><b>$440</b>Standard: back in 3 business days</span></label>
     <label><input type="radio" name="tier" value="priority"><span><b>$660</b>Priority: back next business day</span></label>
   </fieldset>
+
+  <p class="away" data-away hidden></p>
 
   <div class="card form-card" id="plan-form" data-offer="paid_review" data-source="direct">
     <div data-slot="form"></div>
@@ -125,6 +128,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
   </section>
   <footer>© 2026 Plan Review, operated by Mojo Projex Pty Ltd (ABN 31 612 729 281). Available Australia-wide.</footer>
 </div>
+<script src="/away.js"></script>
 <script src="/plan-form.js"></script>
 </body>
 </html>
